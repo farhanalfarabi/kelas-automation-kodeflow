@@ -611,24 +611,46 @@
                     Mentor: Muhammad Bustomy, S.Kom
                 </div>
 
-                <form class="ds-form" id="ds-register-form">
+                <form class="ds-form" id="ds-register-form" method="POST" action="{{ route('registrations.store') }}" novalidate>
+                    @csrf
+                    <div class="ds-form-alert" id="ds-reg-alert" role="alert" aria-live="polite" hidden></div>
+
                     <div class="ds-field">
                         <label for="reg-name">Nama Lengkap</label>
-                        <input id="reg-name" name="name" type="text" placeholder="Contoh: Budi Santoso" required autocomplete="name">
+                        <input id="reg-name" name="name" type="text" placeholder="Contoh: Budi Santoso" required autocomplete="name" aria-describedby="err-name">
+                        <p class="ds-field__error" id="err-name" hidden></p>
                     </div>
                     <div class="ds-field">
                         <label for="reg-phone">Nomor WhatsApp</label>
-                        <input id="reg-phone" name="phone" type="tel" placeholder="Contoh: 081234567890" required autocomplete="tel">
+                        <input id="reg-phone" name="phone" type="tel" placeholder="Contoh: 081234567890" required autocomplete="tel" aria-describedby="err-phone">
+                        <p class="ds-field__error" id="err-phone" hidden></p>
                     </div>
                     <div class="ds-field">
                         <label for="reg-email">Email Aktif</label>
-                        <input id="reg-email" name="email" type="email" placeholder="nama@email.com" required autocomplete="email">
+                        <input id="reg-email" name="email" type="email" placeholder="nama@email.com" required autocomplete="email" aria-describedby="err-email">
+                        <p class="ds-field__error" id="err-email" hidden></p>
                     </div>
-                    <button type="submit" class="ds-modal__cta" style="margin-top: 6px;">
-                        <span>Lanjut Daftar via WhatsApp</span>
+                    <button type="submit" class="ds-modal__cta" id="ds-reg-submit" style="margin-top: 6px;">
+                        <span id="ds-reg-submit-label">Daftar Kelas Sekarang</span>
                         <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2" />
                     </button>
                 </form>
+
+                <div class="ds-reg-success" id="ds-reg-success" role="status" aria-live="polite" hidden>
+                    <span class="ds-reg-success__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6L9 17l-5-5"/>
+                        </svg>
+                    </span>
+                    <h4 class="ds-reg-success__title" id="ds-reg-success-title">Pendaftaran Berhasil!</h4>
+                    <p class="ds-reg-success__desc" id="ds-reg-success-msg">
+                        Data pendaftaran kamu sudah tersimpan. Tim Kodeflow akan segera menghubungi kamu untuk informasi kelas selanjutnya.
+                    </p>
+                    <div class="ds-reg-success__detail" id="ds-reg-success-detail"></div>
+                    <button type="button" class="ds-modal__cta" id="ds-reg-done-btn" data-close-modal style="margin-top: 14px;">
+                        <span>Selesai &amp; Tutup</span>
+                    </button>
+                </div>
             </div>
         </div>
     @endpush
@@ -693,15 +715,75 @@
                 // 4. Registration Modal
                 const modal = document.getElementById('ds-register-modal');
                 const form = document.getElementById('ds-register-form');
+                const alertBox = document.getElementById('ds-reg-alert');
+                const submitBtn = document.getElementById('ds-reg-submit');
+                const submitLabel = document.getElementById('ds-reg-submit-label');
+                const successBox = document.getElementById('ds-reg-success');
+                const successMsg = document.getElementById('ds-reg-success-msg');
+                const successDetail = document.getElementById('ds-reg-success-detail');
+                const doneBtn = document.getElementById('ds-reg-done-btn');
                 let lastTrigger = null;
+
+                const fieldMap = {
+                    name: {
+                        input: document.getElementById('reg-name'),
+                        error: document.getElementById('err-name'),
+                    },
+                    phone: {
+                        input: document.getElementById('reg-phone'),
+                        error: document.getElementById('err-phone'),
+                    },
+                    email: {
+                        input: document.getElementById('reg-email'),
+                        error: document.getElementById('err-email'),
+                    },
+                };
+
+                const clearErrors = () => {
+                    alertBox.hidden = true;
+                    alertBox.textContent = '';
+                    Object.values(fieldMap).forEach(({ input, error }) => {
+                        if (input) {
+                            input.classList.remove('is-invalid');
+                            input.removeAttribute('aria-invalid');
+                        }
+                        if (error) {
+                            error.hidden = true;
+                            error.textContent = '';
+                        }
+                    });
+                };
+
+                Object.values(fieldMap).forEach(({ input, error }) => {
+                    if (!input) return;
+                    input.addEventListener('input', () => {
+                        input.classList.remove('is-invalid');
+                        input.removeAttribute('aria-invalid');
+                        if (error) {
+                            error.hidden = true;
+                            error.textContent = '';
+                        }
+                    });
+                });
+
+                const resetModalView = () => {
+                    clearErrors();
+                    if (!successBox.hidden) {
+                        form.reset();
+                        successBox.hidden = true;
+                        form.hidden = false;
+                    }
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = 'Daftar Kelas Sekarang';
+                };
 
                 const openModal = (trigger) => {
                     lastTrigger = trigger || null;
+                    resetModalView();
                     modal.hidden = false;
                     requestAnimationFrame(() => modal.classList.add('is-open'));
                     setTimeout(() => {
-                        const nameInput = document.getElementById('reg-name');
-                        if (nameInput) nameInput.focus();
+                        if (fieldMap.name.input) fieldMap.name.input.focus();
                     }, 60);
                 };
 
@@ -731,21 +813,96 @@
                     if (e.key === 'Escape' && !modal.hidden) closeModal();
                 });
 
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    const name = document.getElementById('reg-name').value.trim();
-                    const phone = document.getElementById('reg-phone').value.trim();
-                    const email = document.getElementById('reg-email').value.trim();
-                    const msg = [
-                        'Halo admin Kodeflow, saya ingin mendaftar *Kelas Automation* bersama Muhammad Bustomy, S.Kom (Sabtu, 26 Desember 2026, 13:00 WIB - Online via GMeet, Investasi Rp 100.000).',
-                        '',
-                        `Nama: ${name}`,
-                        `WhatsApp: ${phone}`,
-                        `Email: ${email}`,
-                    ].join('\n');
-                    window.open(`https://wa.me/{{ $waNumber }}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-                    closeModal();
-                    form.reset();
+                    if (submitBtn.disabled) return;
+
+                    clearErrors();
+
+                    const name = fieldMap.name.input.value.trim();
+                    const phone = fieldMap.phone.input.value.trim();
+                    const email = fieldMap.email.input.value.trim();
+                    const csrfInput = form.querySelector('input[name="_token"]');
+
+                    submitBtn.disabled = true;
+                    submitLabel.textContent = 'Menyimpan Pendaftaran...';
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'X-CSRF-TOKEN': csrfInput ? csrfInput.value : '',
+                            },
+                            body: JSON.stringify({ name, phone, email }),
+                        });
+
+                        const data = await response.json().catch(() => ({}));
+
+                        if (response.ok) {
+                            successMsg.textContent = data.message || 'Data pendaftaran kamu sudah tersimpan. Tim Kodeflow akan segera menghubungi kamu.';
+                            successDetail.textContent = '';
+
+                            [
+                                ['Nama', name],
+                                ['WhatsApp', phone],
+                                ['Email', email],
+                            ].forEach(([label, value], index) => {
+                                if (index > 0) successDetail.appendChild(document.createElement('br'));
+                                const strong = document.createElement('strong');
+                                strong.textContent = `${label}: `;
+                                successDetail.appendChild(strong);
+                                successDetail.appendChild(document.createTextNode(value));
+                            });
+
+                            form.hidden = true;
+                            successBox.hidden = false;
+                            if (doneBtn) doneBtn.focus();
+                            return;
+                        }
+
+                        if (response.status === 422 && data.errors && typeof data.errors === 'object') {
+                            let firstInvalidInput = null;
+
+                            Object.entries(data.errors).forEach(([key, messages]) => {
+                                const target = fieldMap[key];
+                                const text = Array.isArray(messages) ? messages[0] : String(messages);
+                                if (target && target.input) {
+                                    target.input.classList.add('is-invalid');
+                                    target.input.setAttribute('aria-invalid', 'true');
+                                    if (!firstInvalidInput) firstInvalidInput = target.input;
+                                }
+                                if (target && target.error && text) {
+                                    target.error.textContent = text;
+                                    target.error.hidden = false;
+                                }
+                            });
+
+                            if (data.message) {
+                                alertBox.textContent = data.message;
+                                alertBox.hidden = false;
+                            }
+
+                            if (firstInvalidInput) firstInvalidInput.focus();
+                        } else if (response.status === 429) {
+                            alertBox.textContent = 'Terlalu banyak percobaan pendaftaran. Silakan tunggu sekitar 1 menit lalu coba lagi.';
+                            alertBox.hidden = false;
+                        } else if (response.status === 419) {
+                            alertBox.textContent = 'Sesi halaman sudah habis. Silakan muat ulang halaman lalu coba lagi.';
+                            alertBox.hidden = false;
+                        } else {
+                            alertBox.textContent = data.message || 'Terjadi kendala saat menyimpan pendaftaran. Silakan coba lagi.';
+                            alertBox.hidden = false;
+                        }
+                    } catch (err) {
+                        alertBox.textContent = 'Tidak dapat terhubung ke server. Periksa koneksi internet kamu lalu coba lagi.';
+                        alertBox.hidden = false;
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitLabel.textContent = 'Daftar Kelas Sekarang';
+                    }
                 });
             })();
         </script>
