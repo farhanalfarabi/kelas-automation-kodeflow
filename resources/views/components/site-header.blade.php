@@ -3,20 +3,6 @@
         <a href="{{ url('/') }}" class="ds-brand-link" aria-label="Kodeflow Kelas Automation">
             <x-brand-logo />
         </a>
-
-        <nav aria-label="Primary navigation">
-            <ul class="ds-nav-list">
-                <li>
-                    <a href="{{ url('/#materi') }}" class="ds-nav-link">Materi</a>
-                </li>
-                <li>
-                    <a href="{{ url('/#silabus') }}" class="ds-nav-link">Silabus</a>
-                </li>
-                <li>
-                    <a href="{{ url('/#mentor') }}" class="ds-nav-link">Mentor</a>
-                </li>
-            </ul>
-        </nav>
     </div>
 
     <div class="ds-header__right">
