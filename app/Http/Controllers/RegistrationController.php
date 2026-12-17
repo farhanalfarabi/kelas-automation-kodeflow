@@ -29,6 +29,8 @@ class RegistrationController extends Controller
         /** @var array{name: string, phone: string, email: string} $validated */
         $validated = $request->validated();
 
+        $baseUrl = (string) preg_replace('#/rest/v1/?$#', '', rtrim($supabaseUrl, '/'));
+
         try {
             $response = Http::timeout(10)
                 ->withHeaders([
@@ -36,7 +38,7 @@ class RegistrationController extends Controller
                     'Prefer' => 'return=minimal',
                 ])
                 ->acceptJson()
-                ->post(rtrim($supabaseUrl, '/').'/rest/v1/registrations', [
+                ->post($baseUrl.'/rest/v1/registrations', [
                     'name' => $validated['name'],
                     'phone' => $validated['phone'],
                     'email' => $validated['email'],

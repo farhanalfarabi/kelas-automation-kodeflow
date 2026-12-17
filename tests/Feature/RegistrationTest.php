@@ -13,7 +13,7 @@ class RegistrationTest extends TestCase
         parent::setUp();
 
         config([
-            'services.supabase.url' => 'https://eopunzalfaqggawkfsnp.supabase.co',
+            'services.supabase.url' => 'https://example-project.supabase.co',
             'services.supabase.key' => 'sb_publishable_test_key',
         ]);
     }
@@ -31,7 +31,7 @@ class RegistrationTest extends TestCase
     public function test_valid_registration_is_normalized_and_stored_in_supabase(): void
     {
         Http::fake([
-            'https://eopunzalfaqggawkfsnp.supabase.co/rest/v1/registrations' => Http::response('', 201),
+            'https://example-project.supabase.co/rest/v1/registrations' => Http::response('', 201),
         ]);
 
         $response = $this->postJson(route('registrations.store'), [
@@ -44,7 +44,7 @@ class RegistrationTest extends TestCase
             ->assertJsonStructure(['message']);
 
         Http::assertSent(function (Request $request): bool {
-            return $request->url() === 'https://eopunzalfaqggawkfsnp.supabase.co/rest/v1/registrations'
+            return $request->url() === 'https://example-project.supabase.co/rest/v1/registrations'
                 && $request->method() === 'POST'
                 && $request->hasHeader('apikey', 'sb_publishable_test_key')
                 && $request->hasHeader('Prefer', 'return=minimal')
@@ -57,7 +57,7 @@ class RegistrationTest extends TestCase
     public function test_duplicate_email_returns_validation_error(): void
     {
         Http::fake([
-            'https://eopunzalfaqggawkfsnp.supabase.co/rest/v1/registrations' => Http::response([
+            'https://example-project.supabase.co/rest/v1/registrations' => Http::response([
                 'code' => '23505',
                 'details' => null,
                 'hint' => null,
@@ -78,7 +78,7 @@ class RegistrationTest extends TestCase
     public function test_duplicate_phone_returns_validation_error(): void
     {
         Http::fake([
-            'https://eopunzalfaqggawkfsnp.supabase.co/rest/v1/registrations' => Http::response([
+            'https://example-project.supabase.co/rest/v1/registrations' => Http::response([
                 'code' => '23505',
                 'details' => null,
                 'hint' => null,
@@ -129,5 +129,28 @@ class RegistrationTest extends TestCase
 
         $response->assertStatus(503);
         Http::assertNothingSent();
+    }
+
+    public function test_supabase_url_with_rest_v1_suffix_is_normalized(): void
+    {
+        config([
+            'services.supabase.url' => 'https://example-project.supabase.co/rest/v1/',
+        ]);
+
+        Http::fake([
+            'https://example-project.supabase.co/rest/v1/registrations' => Http::response('', 201),
+        ]);
+
+        $response = $this->postJson(route('registrations.store'), [
+            'name' => 'Budi Santoso',
+            'phone' => '081234567890',
+            'email' => 'budi@example.com',
+        ]);
+
+        $response->assertCreated();
+
+        Http::assertSent(function (Request $request): bool {
+            return $request->url() === 'https://example-project.supabase.co/rest/v1/registrations';
+        });
     }
 }
