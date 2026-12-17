@@ -158,7 +158,8 @@
                 </div>
             </div>
 
-            {{-- Stats + Primary Pill CTA (Signature Design System Row) --}}
+            {{-- Stats + Primary Pill CTA, Workflow Diagram & Summary Checklist (hidden) --}}
+            @if (false)
             <div class="ds-hero__meta" style="margin-top: 2px;">
                 <div class="ds-hero__stats" aria-label="Ringkasan kelas">
                     <span class="ds-hero__stats-lead">Live Praktik</span>
@@ -171,8 +172,7 @@
                 </x-pill-button>
             </div>
 
-            {{-- Crisp Pastel n8n Workflow Diagram Preview (hidden) --}}
-            @if (false)
+            {{-- Crisp Pastel n8n Workflow Diagram Preview --}}
             <div class="ds-workflow" aria-label="Contoh alur kerja automation n8n">
                 <div class="ds-workflow__bar">
                     <span class="ds-workflow__dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -228,7 +228,6 @@
                     </div>
                 </div>
             </div>
-            @endif
 
             {{-- Summary Checklist (inspired by kursus.kodeflow.id) --}}
             <div class="ds-checklist-card">
@@ -252,9 +251,11 @@
                     @endforeach
                 </ul>
             </div>
+            @endif
         </section>
 
-        {{-- 2. MATERI & TOOLS TECH STACK --}}
+        {{-- 2. MATERI & TOOLS TECH STACK & 3. SILABUS PRAKTIK 6 BAB (hidden) --}}
+        @if (false)
         <section id="materi" class="ds-course-section" aria-labelledby="materi-heading">
             <div class="ds-frame-box" style="padding: 16px 12px 14px;">
                 <div class="ds-sec-head" style="margin-bottom: 12px;">
@@ -278,7 +279,6 @@
             </div>
         </section>
 
-        {{-- 3. SILABUS PRAKTIK 6 BAB (Accordion) --}}
         <section id="silabus" class="ds-course-section" aria-labelledby="silabus-heading">
             <div class="ds-sec-head">
                 <span class="ds-badge"><span class="ds-badge__dot"></span>Kurikulum</span>
@@ -320,6 +320,7 @@
                 @endforeach
             </div>
         </section>
+        @endif
 
         {{-- 4. COCOK UNTUK SIAPA (Signature 3 Notched Cards from Design System) --}}
         <section id="untuk-siapa" class="ds-course-section" aria-labelledby="audience-heading">
