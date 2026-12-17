@@ -2,29 +2,29 @@
 
 <header class="ds-header">
     <div class="ds-header__left">
-        <a href="{{ url('/') }}" aria-label="ARS Home">
-            <x-brand-logo />
+        <a href="{{ url('/') }}" class="ds-brand-link" aria-label="Kodeflow Kelas Automation">
+            <x-brand-logo variant="kodeflow" />
+            <span class="ds-brand-text">Kodeflow</span>
         </a>
 
         <nav aria-label="Primary navigation">
             <ul class="ds-nav-list">
                 <li>
-                    <a href="{{ url('/') }}" class="ds-nav-link {{ $active === 'home' ? 'is-active' : '' }}">Home</a>
+                    <a href="{{ url('/#materi') }}" class="ds-nav-link">Materi</a>
                 </li>
                 <li>
-                    <a href="{{ url('/#our-classes') }}" class="ds-nav-link">Store</a>
+                    <a href="{{ url('/#silabus') }}" class="ds-nav-link">Silabus</a>
                 </li>
                 <li>
-                    <a href="{{ url('/design-system') }}" class="ds-nav-link {{ $active === 'design-system' ? 'is-active' : '' }}">About Us</a>
+                    <a href="{{ url('/#mentor') }}" class="ds-nav-link">Mentor</a>
                 </li>
             </ul>
         </nav>
     </div>
 
     <div class="ds-header__right">
-        <a href="{{ url('/#our-classes') }}" class="ds-nav-link">Class</a>
-        <x-pill-button variant="sm" data-open-modal="contact">
-            Contact Us
+        <x-pill-button variant="sm" data-open-modal="register">
+            Daftar
         </x-pill-button>
     </div>
 </header>

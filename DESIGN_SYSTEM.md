@@ -18,7 +18,9 @@ Sistem desain minimalis modern bergaya pastel–magenta yang dibangun untuk apli
 | Component | Fungsi | Props Utama |
 |---|---|---|
 | `<x-layouts.mobile>` | Shell mobile-only terpusat (`max-width: 430px`) | `title`, `description`, `sheetClass`, `activePage` |
-| `<x-brand-logo>` | Logo monogram SVG `ARS` | `size` (`md` \| `lg`) |
+| `<x-brand-logo>` | Logo monogram SVG `Kodeflow` (`kodeflow` \| `ars`) | `size` (`md` \| `lg`), `variant` |
+| `<x-tool-icon>` | Ikon SVG brand tool automation (`n8n`, `supabase`, `openai`, `whatsapp`, `sheets`, `webhook`, `telegram`, `gmail`, `gmeet`) | `name` |
+| `<x-tool-card>` | Kartu tool dengan ikon, nama, role, dan tag opsional | `icon`, `name`, `role`, `tag` |
 | `<x-site-header>` | Navigasi atas + tombol `Contact Us ↗` | `active` (`home` \| `design-system`) |
 | `<x-site-footer>` | Footer copyright & kredit | — |
 | `<x-pill-button>` | Tombol pill bergaris luar magenta | `variant` (`sm` \| `lg`), `href`, `type` |

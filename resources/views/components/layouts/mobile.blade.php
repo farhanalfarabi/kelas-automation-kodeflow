@@ -1,12 +1,13 @@
 @props([
-    'title' => 'ARS — Design Class',
-    'description' => 'Level Up Your Design With Our Design Class. With more than 2K+ members and 500+ tutorials.',
+    'title' => 'Kelas Automation — Kodeflow',
+    'description' => 'Kelas Automation Bersama Muhammad Bustomy, S.Kom. Sabtu, 26 Desember 2026 pukul 13:00 WIB online via Google Meet.',
     'sheetClass' => '',
+    'stageClass' => '',
     'activePage' => 'home',
 ])
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,7 +25,7 @@
     <link rel="stylesheet" href="{{ asset('css/ds-pages.css') }}">
 </head>
 <body>
-    <div class="ds-stage">
+    <div class="ds-stage {{ $stageClass }}">
         <div class="ds-shell">
             <div class="ds-shell__pad">
                 <div class="ds-sheet {{ $sheetClass }}">

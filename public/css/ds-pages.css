@@ -444,3 +444,93 @@
   padding: 1px 5px;
   border-radius: 4px;
 }
+
+/* ---------- 3. COURSE LANDING PAGE SECTIONS ---------- */
+
+.ds-course-hero {
+  padding: 4.5cqi 3.3cqi 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.ds-course-hero__headline {
+  position: relative;
+  text-align: center;
+  font-size: 6.35cqi;
+  font-weight: var(--ds-weight-extrabold);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ds-ink);
+  width: 100%;
+  margin-top: 2px;
+}
+
+.ds-course-hero__sub {
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.52;
+  color: var(--ds-ink-muted);
+  max-width: 340px;
+}
+
+.ds-course-hero__sub strong {
+  color: var(--ds-ink);
+  font-weight: var(--ds-weight-bold);
+}
+
+.ds-course-hero__star {
+  position: absolute;
+  right: 1.8cqi;
+  top: 0.4cqi;
+}
+
+.ds-course-hero__star svg {
+  width: 7.4cqi;
+  height: auto;
+}
+
+.ds-course-section {
+  padding: 20px 3.1cqi 0;
+}
+
+.ds-course-section--tight {
+  padding-top: 16px;
+}
+
+.ds-course-section--last {
+  padding-bottom: 18px;
+}
+
+.ds-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.ds-sec-head--center {
+  align-items: center;
+  text-align: center;
+}
+
+.ds-sec-head__title {
+  font-size: 18px;
+  font-weight: var(--ds-weight-extrabold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ds-ink);
+}
+
+.ds-sec-head__sub {
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: var(--ds-ink-muted);
+}
+
+/* Give extra bottom clearance when sticky CTA bar is present */
+.ds-stage--with-sticky .ds-stage-nav {
+  padding-bottom: 72px;
+}

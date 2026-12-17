@@ -31,6 +31,9 @@
   --ds-color-border-strong: var(--ds-pink-700);
   --ds-color-border-subtle: var(--ds-divider);
   --ds-color-focus-ring: rgba(255, 56, 173, 0.38);
+  --ds-color-live: #16a34a;
+  --ds-color-live-bg: #dcfce7;
+  --ds-color-wa: #25d366;
 
   /* Typography */
   --ds-font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

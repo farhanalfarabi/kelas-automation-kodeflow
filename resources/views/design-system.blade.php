@@ -31,8 +31,8 @@
 @endphp
 
 <x-layouts.mobile
-    title="Design System — ARS / Ruang Edit"
-    description="Mobile-first design system documentation for the ARS / Ruang Edit minimalist modern UI."
+    title="Design System — Kodeflow"
+    description="Mobile-first design system documentation for Kodeflow Kelas Automation."
     active-page="design-system"
 >
     {{-- Header --}}
@@ -59,8 +59,8 @@
     <main class="ds-doc">
         {{-- Intro --}}
         <section class="ds-doc__hero">
-            <span class="ds-doc__eyebrow">Mobile-Only UI Kit · v1.0</span>
-            <h1 class="ds-doc__title">ARS / Ruang Edit Design System</h1>
+            <span class="ds-doc__eyebrow">Mobile-Only UI Kit &middot; v1.1</span>
+            <h1 class="ds-doc__title">Kodeflow Design System</h1>
             <p class="ds-doc__lead">
                 Sistem desain modular yang diekstrak langsung dari tampilan referensi <strong>9:16 (1125&times;2000)</strong>.
                 Dikunci pada lebar maksimal <strong>430px</strong> agar selalu tampil rapi seperti layar mobile meskipun dibuka di desktop.
@@ -74,10 +74,10 @@
                 <span class="ds-doc__section-meta">x-brand-logo</span>
             </div>
             <div class="ds-preview-box">
-                <x-brand-logo size="lg" />
+                <x-brand-logo variant="kodeflow" size="lg" />
                 <div style="font-size: 11px; line-height: 1.5; color: var(--ds-ink-muted); max-width: 220px;">
-                    <strong style="color: var(--ds-ink);">ARS Monogram</strong><br>
-                    Vector SVG geometris dengan bingkai rounded. Gunakan warna <code>#0A0A0A</code> pada permukaan terang.
+                    <strong style="color: var(--ds-ink);">Kodeflow Monogram</strong><br>
+                    Vector SVG geometris huruf <code>K</code> dengan aksen titik magenta <code>#FF38AD</code>. Varian lama <code>ars</code> tetap tersedia.
                 </div>
             </div>
         </section>
@@ -255,6 +255,54 @@
                         description="Vibrant pink · white ink"
                         image="images/class-employee.png"
                     />
+                </div>
+            </div>
+        </section>
+
+        {{-- Automation Tool Icons --}}
+        <section class="ds-doc__section">
+            <div class="ds-doc__section-head">
+                <h2 class="ds-doc__section-title">Tool Icons &amp; Cards</h2>
+                <span class="ds-doc__section-meta">x-tool-card</span>
+            </div>
+            <div class="ds-tool-grid">
+                <x-tool-card icon="n8n" name="n8n" role="Workflow automation" tag="Core" />
+                <x-tool-card icon="supabase" name="Supabase" role="Postgres & API" tag="DB" />
+                <x-tool-card icon="openai" name="AI Agent" role="Smart flow LLM" tag="AI" />
+                <x-tool-card icon="whatsapp" name="WhatsApp" role="Auto-reply bot" />
+                <x-tool-card icon="sheets" name="Google Sheets" role="Sync data otomatis" />
+                <x-tool-card icon="webhook" name="Webhook" role="Trigger & HTTP" />
+                <x-tool-card icon="telegram" name="Telegram" role="Notifikasi instan" />
+                <x-tool-card icon="gmail" name="Gmail" role="Email otomatis" />
+            </div>
+        </section>
+
+        {{-- Schedule Card & Badges --}}
+        <section class="ds-doc__section">
+            <div class="ds-doc__section-head">
+                <h2 class="ds-doc__section-title">Schedule &amp; Badges</h2>
+                <span class="ds-doc__section-meta">ds-schedule-card</span>
+            </div>
+            <div class="ds-preview-box" style="justify-content: flex-start; gap: 8px;">
+                <span class="ds-badge"><span class="ds-badge__dot ds-badge__dot--live"></span>Live Online</span>
+                <span class="ds-badge"><span class="ds-badge__dot"></span>Mentor Kelas</span>
+                <span class="ds-tag">n8n</span>
+                <span class="ds-tag">Supabase</span>
+            </div>
+            <div class="ds-schedule-card">
+                <div class="ds-schedule-card__cal">
+                    <span class="ds-schedule-card__day">26</span>
+                    <span class="ds-schedule-card__month">DES</span>
+                </div>
+                <div class="ds-schedule-card__info">
+                    <div class="ds-schedule-card__date">
+                        <span class="ds-badge__dot ds-badge__dot--live"></span>
+                        <span>Sabtu, 26 Desember 2026</span>
+                    </div>
+                    <div class="ds-schedule-card__meta">
+                        <span>Pukul 13:00 WIB</span>
+                        <span class="ds-schedule-card__meet"><x-tool-icon name="gmeet" /><span>Online via GMeet</span></span>
+                    </div>
                 </div>
             </div>
         </section>
