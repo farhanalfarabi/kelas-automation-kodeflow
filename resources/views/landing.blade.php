@@ -453,7 +453,54 @@
             </div>
         </section>
 
-        {{-- 7. FAQ --}}
+        {{-- 7. HARGA / INVESTASI --}}
+        <section id="harga" class="ds-course-section" aria-labelledby="harga-heading">
+            <div class="ds-sec-head ds-sec-head--center">
+                <span class="ds-badge"><span class="ds-badge__dot"></span>Investasi Kelas</span>
+                <h2 id="harga-heading" class="ds-sec-head__title">Satu Kali Bayar.</h2>
+                <p class="ds-sec-head__sub">
+                    Akses penuh sesi live praktik, materi, template workflow n8n, dan pendampingan mentor.
+                </p>
+            </div>
+
+            <div class="ds-frame-box ds-price-card">
+                <span class="ds-badge" style="background-color: #ffdaf1; border-color: rgba(195, 59, 141, 0.35);">
+                    Full Access &middot; Live Online Class
+                </span>
+
+                <div class="ds-price-card__amount-wrap" aria-label="Harga seratus ribu rupiah">
+                    <span class="ds-price-card__currency">Rp</span>
+                    <span class="ds-price-card__amount">100.000</span>
+                </div>
+                <p class="ds-price-card__note">Per peserta &middot; sekali bayar, tanpa biaya tambahan</p>
+
+                <div class="ds-price-card__divider" aria-hidden="true"></div>
+
+                <ul class="ds-checklist">
+                    @foreach ([
+                        'Live sesi via Google Meet (26 Des 2026, 13:00 WIB)',
+                        '6 Bab silabus & praktik langsung 8+ tools automation',
+                        'Template file JSON workflow n8n siap pakai',
+                        'Grup WhatsApp eksklusif & Q&A bersama mentor',
+                        'E-Sertifikat resmi PT Kodeflow Digital Indonesia',
+                    ] as $inc)
+                        <li>
+                            <span class="ds-check-icon" aria-hidden="true">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L4.9 8.6L9.5 3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span>{{ $inc }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+
+                <button type="button" class="ds-btn-primary" data-open-modal="register">
+                    <span>Daftar Sekarang &mdash; Rp 100.000</span>
+                    <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2.1" />
+                </button>
+            </div>
+        </section>
+
+        {{-- 8. FAQ --}}
         <section id="faq" class="ds-course-section" aria-labelledby="faq-heading">
             <div class="ds-sec-head">
                 <span class="ds-badge"><span class="ds-badge__dot"></span>FAQ</span>
@@ -480,7 +527,7 @@
             </div>
         </section>
 
-        {{-- 8. FINAL CTA + LIVE COUNTDOWN --}}
+        {{-- 9. FINAL CTA + LIVE COUNTDOWN --}}
         <section id="daftar" class="ds-course-section ds-course-section--last" aria-labelledby="cta-heading">
             <div class="ds-frame-box ds-cta-box">
                 <span class="ds-badge" style="background-color: #ffffff;">
@@ -516,7 +563,7 @@
 
                 <div class="ds-cta-box__actions">
                     <button type="button" class="ds-btn-primary" data-open-modal="register">
-                        <span>Daftar Sekarang</span>
+                        <span>Daftar Sekarang &mdash; Rp 100.000</span>
                         <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2.1" />
                     </button>
                     <a href="{{ $waAskUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-wa">
@@ -537,7 +584,7 @@
             <div class="ds-sticky-bar__inner">
                 <div class="ds-sticky-bar__meta">
                     <span class="ds-sticky-bar__top">26 Des &bull; 13:00 WIB</span>
-                    <span class="ds-sticky-bar__main">Online via GMeet</span>
+                    <span class="ds-sticky-bar__main">Rp 100.000</span>
                 </div>
                 <button type="button" class="ds-sticky-bar__btn" data-open-modal="register">
                     <span>Daftar Sekarang</span>
@@ -560,7 +607,8 @@
 
                 <div class="ds-modal-summary">
                     <strong>Sabtu, 26 Desember 2026 &bull; 13:00 WIB</strong><br>
-                    Online via Google Meet &middot; Mentor: Muhammad Bustomy, S.Kom
+                    Online via Google Meet &middot; Investasi: <strong>Rp 100.000</strong><br>
+                    Mentor: Muhammad Bustomy, S.Kom
                 </div>
 
                 <form class="ds-form" id="ds-register-form">
@@ -689,7 +737,7 @@
                     const phone = document.getElementById('reg-phone').value.trim();
                     const email = document.getElementById('reg-email').value.trim();
                     const msg = [
-                        'Halo admin Kodeflow, saya ingin mendaftar *Kelas Automation* bersama Muhammad Bustomy, S.Kom (Sabtu, 26 Desember 2026, 13:00 WIB - Online via GMeet).',
+                        'Halo admin Kodeflow, saya ingin mendaftar *Kelas Automation* bersama Muhammad Bustomy, S.Kom (Sabtu, 26 Desember 2026, 13:00 WIB - Online via GMeet, Investasi Rp 100.000).',
                         '',
                         `Nama: ${name}`,
                         `WhatsApp: ${phone}`,
