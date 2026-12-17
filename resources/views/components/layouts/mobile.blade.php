@@ -11,7 +11,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="{{ $description }}">
-    <meta name="theme-color" content="#ffeaf6">
+    <meta name="theme-color" content="#08020e">
     <title>{{ $title }}</title>
 
     <link rel="icon" type="image/png" href="{{ asset('images/kodeflow-favicon.png') }}">

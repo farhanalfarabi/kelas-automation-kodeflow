@@ -5,25 +5,26 @@
 
 @theme {
     /* Typography */
-    --font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-    /* Ruang Edit / ARS Brand Pink Ramp */
-    --color-brand-50: #ffeaf6;
-    --color-brand-100: #ffdaf1;
-    --color-brand-200: #ff9bd9;
-    --color-brand-300: #ff84cd;
-    --color-brand-400: #ff54be;
-    --color-brand-500: #ff38ad;
-    --color-brand-600: #d52f91;
-    --color-brand-700: #c33b8d;
-    --color-brand-800: #8b446d;
+    /* Kodeflow Brand Purple & Neon Magenta Ramp */
+    --color-brand-50: #08020e;
+    --color-brand-100: #2e133b;
+    --color-brand-200: #4b2d53;
+    --color-brand-300: #82199f;
+    --color-brand-400: #ff75b5;
+    --color-brand-500: #f72586;
+    --color-brand-600: #d91b73;
+    --color-brand-700: #f72586;
+    --color-brand-800: #ff8fc4;
 
-    /* Neutrals */
-    --color-surface: #ffffff;
-    --color-surface-muted: #fff7fc;
-    --color-divider: #f4f0f1;
-    --color-ink: #0a0a0a;
-    --color-ink-muted: #4b3a44;
+    /* Kodeflow Dark Surfaces & Neutrals */
+    --color-surface: #130519;
+    --color-surface-card: #1b0922;
+    --color-surface-muted: #230d2c;
+    --color-divider: rgba(241, 241, 244, 0.12);
+    --color-ink: #f1f1f4;
+    --color-ink-muted: #c2b6cf;
 
     /* Radii */
     --radius-card: 15px;

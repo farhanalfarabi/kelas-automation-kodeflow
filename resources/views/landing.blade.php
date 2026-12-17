@@ -464,7 +464,7 @@
             </div>
 
             <div class="ds-frame-box ds-price-card">
-                <span class="ds-badge" style="background-color: #ffdaf1; border-color: rgba(195, 59, 141, 0.35);">
+                <span class="ds-badge">
                     Full Access &middot; Live Online Class
                 </span>
 
@@ -530,7 +530,7 @@
         {{-- 9. FINAL CTA + LIVE COUNTDOWN --}}
         <section id="daftar" class="ds-course-section ds-course-section--last" aria-labelledby="cta-heading">
             <div class="ds-frame-box ds-cta-box">
-                <span class="ds-badge" style="background-color: #ffffff;">
+                <span class="ds-badge">
                     <span class="ds-badge__dot ds-badge__dot--live"></span>
                     26 Desember &middot; 13:00 WIB
                 </span>
