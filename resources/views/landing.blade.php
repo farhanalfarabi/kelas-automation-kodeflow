@@ -417,46 +417,7 @@
             </div>
         </section>
 
-        {{-- 6. FASILITAS --}}
-        <section class="ds-course-section" aria-labelledby="benefit-heading">
-            <div class="ds-sec-head">
-                <span class="ds-badge"><span class="ds-badge__dot"></span>Fasilitas</span>
-                <h2 id="benefit-heading" class="ds-sec-head__title">Apa yang Kamu Dapat?</h2>
-            </div>
-
-            <div class="ds-benefit-grid">
-                <div class="ds-benefit-card">
-                    <span class="ds-benefit-card__icon" aria-hidden="true">
-                        <x-tool-icon name="gmeet" />
-                    </span>
-                    <h3 class="ds-benefit-card__title">Live via Google Meet</h3>
-                    <p class="ds-benefit-card__desc">Belajar interaktif bareng mentor &amp; tanya jawab langsung saat praktik.</p>
-                </div>
-                <div class="ds-benefit-card">
-                    <span class="ds-benefit-card__icon" aria-hidden="true">
-                        <x-tool-icon name="n8n" />
-                    </span>
-                    <h3 class="ds-benefit-card__title">Template Workflow</h3>
-                    <p class="ds-benefit-card__desc">Dapatkan file JSON workflow n8n siap import &amp; modifikasi sendiri.</p>
-                </div>
-                <div class="ds-benefit-card">
-                    <span class="ds-benefit-card__icon" aria-hidden="true">
-                        <x-tool-icon name="whatsapp" />
-                    </span>
-                    <h3 class="ds-benefit-card__title">Grup WA Eksklusif</h3>
-                    <p class="ds-benefit-card__desc">Komunitas diskusi &amp; bantuan saat kamu stuck setelah kelas selesai.</p>
-                </div>
-                <div class="ds-benefit-card">
-                    <span class="ds-benefit-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"/></svg>
-                    </span>
-                    <h3 class="ds-benefit-card__title">E-Sertifikat Resmi</h3>
-                    <p class="ds-benefit-card__desc">Sertifikat keikutsertaan dari PT Kodeflow Digital Indonesia.</p>
-                </div>
-            </div>
-        </section>
-
-        {{-- 7. HARGA / INVESTASI --}}
+        {{-- 6. HARGA / INVESTASI --}}
         <section id="harga" class="ds-course-section" aria-labelledby="harga-heading">
             <div class="ds-sec-head ds-sec-head--center">
                 <span class="ds-badge"><span class="ds-badge__dot"></span>Investasi Kelas</span>
