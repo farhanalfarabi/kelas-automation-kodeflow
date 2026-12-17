@@ -115,7 +115,7 @@
   width: 1.65cqi;
   height: 1.65cqi;
   color: var(--ds-pink-800);
-  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
 }
 
 .ds-pill-btn--sm:hover {
@@ -123,8 +123,9 @@
   border-color: var(--ds-pink-600);
 }
 
-.ds-pill-btn--sm:hover .ds-pill-btn__icon {
-  transform: translate(1px, -1px);
+.ds-pill-btn--sm:hover .ds-pill-btn__icon,
+.ds-pill-btn--sm:focus-visible .ds-pill-btn__icon {
+  transform: rotate(45deg);
 }
 
 /* Hero CTA Variant: "LETS JOIN / WITH US  (↗)" */
@@ -167,11 +168,12 @@
 .ds-pill-btn__circle svg {
   width: 2.65cqi;
   height: 2.65cqi;
-  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
 }
 
-.ds-pill-btn--lg:hover .ds-pill-btn__circle svg {
-  transform: translate(1px, -1px);
+.ds-pill-btn--lg:hover .ds-pill-btn__circle svg,
+.ds-pill-btn--lg:focus-visible .ds-pill-btn__circle svg {
+  transform: rotate(45deg);
 }
 
 /* 4. Circular Arrow Action Button (used inside Class Card notch) */
@@ -190,7 +192,7 @@
 .ds-icon-circle svg {
   width: 2.25cqi;
   height: 2.25cqi;
-  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
 }
 
 .ds-icon-circle--beginner {
@@ -241,8 +243,9 @@
   transform: translateY(-2px);
 }
 
-.ds-class-card:hover .ds-icon-circle svg {
-  transform: translate(1px, -1px);
+.ds-class-card:hover .ds-icon-circle svg,
+.ds-class-card:focus-visible .ds-icon-circle svg {
+  transform: rotate(45deg);
 }
 
 .ds-class-card--beginner {
@@ -528,8 +531,17 @@
   transition: background-color var(--ds-duration-fast) var(--ds-ease-out);
 }
 
+.ds-modal__cta svg {
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+
 .ds-modal__cta:hover {
   background-color: var(--ds-pink-600);
+}
+
+.ds-modal__cta:hover svg,
+.ds-modal__cta:focus-visible svg {
+  transform: rotate(45deg);
 }
 
 /* 10. Toast Notification (for copying tokens in Design System) */
@@ -1298,9 +1310,18 @@
               filter var(--ds-duration-fast) var(--ds-ease-out);
 }
 
+.ds-btn-primary svg {
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+
 .ds-btn-primary:hover {
   transform: translateY(-1px);
   filter: brightness(1.04);
+}
+
+.ds-btn-primary:hover svg,
+.ds-btn-primary:focus-visible svg {
+  transform: rotate(45deg);
 }
 
 .ds-btn-wa {
@@ -1394,8 +1415,17 @@
   transition: background-color var(--ds-duration-fast) var(--ds-ease-out);
 }
 
+.ds-sticky-bar__btn svg {
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+
 .ds-sticky-bar__btn:hover {
   background-color: var(--ds-pink-600);
+}
+
+.ds-sticky-bar__btn:hover svg,
+.ds-sticky-bar__btn:focus-visible svg {
+  transform: rotate(45deg);
 }
 
 /* 21. Modal Registration Form */
