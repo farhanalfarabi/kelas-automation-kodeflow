@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+// Prevent Symfony/Laravel from treating "/api" as the base path when invoked via Vercel's /api/index.php.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 foreach ([
     '/tmp/views',
     '/tmp/storage/framework/cache/data',
