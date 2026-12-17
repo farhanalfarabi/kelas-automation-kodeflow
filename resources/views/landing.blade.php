@@ -434,7 +434,7 @@
 
                 <div class="ds-price-card__amount-wrap" aria-label="Harga seratus ribu rupiah">
                     <span class="ds-price-card__currency">Rp</span>
-                    <span class="ds-price-card__amount">100.000</span>
+                    <span class="ds-price-card__amount">{{ \App\Constants\KelasAutomation::formattedAmount() }}</span>
                 </div>
                 <p class="ds-price-card__note">Per peserta &middot; sekali bayar, tanpa biaya tambahan</p>
 
@@ -458,7 +458,7 @@
                 </ul>
 
                 <button type="button" class="ds-btn-primary" data-open-modal="register">
-                    <span>Daftar Sekarang &mdash; Rp 100.000</span>
+                    <span>Daftar Sekarang &mdash; {{ \App\Constants\KelasAutomation::formattedPrice() }}</span>
                     <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2.1" />
                 </button>
             </div>
@@ -527,7 +527,7 @@
 
                 <div class="ds-cta-box__actions">
                     <button type="button" class="ds-btn-primary" data-open-modal="register">
-                        <span>Daftar Sekarang &mdash; Rp 100.000</span>
+                        <span>Daftar Sekarang &mdash; {{ \App\Constants\KelasAutomation::formattedPrice() }}</span>
                         <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2.1" />
                     </button>
                     <a href="{{ $waAskUrl }}" target="_blank" rel="noopener noreferrer" class="ds-btn-wa">
@@ -548,7 +548,7 @@
             <div class="ds-sticky-bar__inner">
                 <div class="ds-sticky-bar__meta">
                     <span class="ds-sticky-bar__top">26 Des &bull; 13:00 WIB</span>
-                    <span class="ds-sticky-bar__main">Rp 100.000</span>
+                    <span class="ds-sticky-bar__main">{{ \App\Constants\KelasAutomation::formattedPrice() }}</span>
                 </div>
                 <button type="button" class="ds-sticky-bar__btn" data-open-modal="register">
                     <span>Daftar Sekarang</span>
@@ -571,7 +571,7 @@
 
                 <div class="ds-modal-summary">
                     <strong>Sabtu, 26 Desember 2026 &bull; 13:00 WIB</strong><br>
-                    Online via Google Meet &middot; Investasi: <strong>Rp 100.000</strong><br>
+                    Online via Google Meet &middot; Investasi: <strong>{{ \App\Constants\KelasAutomation::formattedPrice() }}</strong><br>
                     Mentor: Muhammad Bustomy, S.Kom
                 </div>
 
@@ -608,10 +608,14 @@
                     </span>
                     <h4 class="ds-reg-success__title" id="ds-reg-success-title">Pendaftaran Berhasil!</h4>
                     <p class="ds-reg-success__desc" id="ds-reg-success-msg">
-                        Data pendaftaran kamu sudah tersimpan. Tim Kodeflow akan segera menghubungi kamu untuk informasi kelas selanjutnya.
+                        {{ \App\Constants\KelasAutomation::REGISTER_SUCCESS_WA_SENT_MESSAGE }}
                     </p>
                     <div class="ds-reg-success__detail" id="ds-reg-success-detail"></div>
-                    <button type="button" class="ds-modal__cta" id="ds-reg-done-btn" data-close-modal style="margin-top: 14px;">
+                    <a class="ds-modal__cta" id="ds-reg-pay-btn" href="#" target="_blank" rel="noopener noreferrer" hidden style="margin-top: 14px;">
+                        <span>Lanjutkan Pembayaran</span>
+                        <x-arrow-up-right style="width: 15px; height: 15px;" stroke-width="2" />
+                    </a>
+                    <button type="button" class="ds-modal__cta" id="ds-reg-done-btn" data-close-modal style="margin-top: 10px;">
                         <span>Selesai &amp; Tutup</span>
                     </button>
                 </div>
@@ -685,6 +689,7 @@
                 const successBox = document.getElementById('ds-reg-success');
                 const successMsg = document.getElementById('ds-reg-success-msg');
                 const successDetail = document.getElementById('ds-reg-success-detail');
+                const payBtn = document.getElementById('ds-reg-pay-btn');
                 const doneBtn = document.getElementById('ds-reg-done-btn');
                 let lastTrigger = null;
 
@@ -736,6 +741,10 @@
                         form.reset();
                         successBox.hidden = true;
                         form.hidden = false;
+                    }
+                    if (payBtn) {
+                        payBtn.hidden = true;
+                        payBtn.setAttribute('href', '#');
                     }
                     submitBtn.disabled = false;
                     submitLabel.textContent = 'Daftar Kelas Sekarang';
@@ -806,7 +815,7 @@
                         const data = await response.json().catch(() => ({}));
 
                         if (response.ok) {
-                            successMsg.textContent = data.message || 'Data pendaftaran kamu sudah tersimpan. Tim Kodeflow akan segera menghubungi kamu.';
+                            successMsg.textContent = data.message || @json(\App\Constants\KelasAutomation::REGISTER_SUCCESS_WA_SENT_MESSAGE);
                             successDetail.textContent = '';
 
                             [
@@ -823,7 +832,14 @@
 
                             form.hidden = true;
                             successBox.hidden = false;
-                            if (doneBtn) doneBtn.focus();
+
+                            if (payBtn && data.payment_url) {
+                                payBtn.setAttribute('href', data.payment_url);
+                                payBtn.hidden = false;
+                                payBtn.focus();
+                            } else if (doneBtn) {
+                                doneBtn.focus();
+                            }
                             return;
                         }
 
