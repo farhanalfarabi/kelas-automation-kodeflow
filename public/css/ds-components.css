@@ -1,0 +1,555 @@
+/* ==========================================================================
+   Ruang Edit / ARS Design System — Components
+   Reusable UI primitives shared between Landing Page and Design System.
+   ========================================================================== */
+
+/* 1. Brand Logo */
+.ds-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ds-ink);
+  transition: opacity var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-logo:hover {
+  opacity: 0.78;
+}
+
+.ds-logo svg {
+  width: 3.9cqi;
+  height: auto;
+}
+
+.ds-logo--lg svg {
+  width: 56px;
+}
+
+/* 2. Header Navigation */
+.ds-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.65cqi 3.1cqi 2.25cqi;
+  border-bottom: var(--ds-border-hairline);
+}
+
+.ds-header__left,
+.ds-header__right,
+.ds-header nav {
+  display: flex;
+  align-items: center;
+}
+
+.ds-header__left {
+  gap: 3.7cqi;
+}
+
+.ds-header__right {
+  gap: 3.1cqi;
+}
+
+.ds-nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 3.4cqi;
+}
+
+.ds-nav-list li {
+  display: flex;
+  align-items: center;
+}
+
+.ds-nav-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: var(--ds-text-nav);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.005em;
+  color: var(--ds-ink);
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-nav-link:hover {
+  color: var(--ds-pink-600);
+}
+
+/* 3. Pill Buttons */
+.ds-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-surface);
+  color: var(--ds-ink);
+  white-space: nowrap;
+  transition: transform var(--ds-duration-fast) var(--ds-ease-out),
+              box-shadow var(--ds-duration-base) var(--ds-ease-out),
+              background-color var(--ds-duration-fast) var(--ds-ease-out),
+              border-color var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-pill-btn:active {
+  transform: scale(0.97);
+}
+
+/* Compact Header Variant: "Contact Us ↗" */
+.ds-pill-btn--sm {
+  height: 3.35cqi;
+  padding: 0 2.05cqi 0 2.35cqi;
+  gap: 0.95cqi;
+  border: var(--ds-border-nav-pill);
+  font-size: var(--ds-text-nav);
+  font-weight: var(--ds-weight-semibold);
+  line-height: 1;
+}
+
+.ds-pill-btn--sm .ds-pill-btn__icon {
+  width: 1.65cqi;
+  height: 1.65cqi;
+  color: var(--ds-pink-800);
+  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-pill-btn--sm:hover {
+  background-color: var(--ds-surface-muted);
+  border-color: var(--ds-pink-600);
+}
+
+.ds-pill-btn--sm:hover .ds-pill-btn__icon {
+  transform: translate(1px, -1px);
+}
+
+/* Hero CTA Variant: "LETS JOIN / WITH US  (↗)" */
+.ds-pill-btn--lg {
+  height: 8.35cqi;
+  padding: 0.75cqi 0.85cqi 0.75cqi 3.3cqi;
+  gap: 2.35cqi;
+  border: var(--ds-border-cta-pill);
+  font-size: var(--ds-text-cta);
+  font-weight: var(--ds-weight-bold);
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ds-pill-btn--lg:hover {
+  box-shadow: var(--ds-shadow-cta-hover);
+  transform: translateY(-1px);
+}
+
+.ds-pill-btn__circle {
+  width: 6.45cqi;
+  height: 6.45cqi;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-pink-500);
+  color: var(--ds-ink-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-out),
+              transform var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-pill-btn--lg:hover .ds-pill-btn__circle {
+  background-color: var(--ds-pink-600);
+}
+
+.ds-pill-btn__circle svg {
+  width: 2.65cqi;
+  height: 2.65cqi;
+  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-pill-btn--lg:hover .ds-pill-btn__circle svg {
+  transform: translate(1px, -1px);
+}
+
+/* 4. Circular Arrow Action Button (used inside Class Card notch) */
+.ds-icon-circle {
+  width: 5.55cqi;
+  height: 5.55cqi;
+  border-radius: var(--ds-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--ds-duration-fast) var(--ds-ease-out),
+              filter var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-icon-circle svg {
+  width: 2.25cqi;
+  height: 2.25cqi;
+  transition: transform var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-icon-circle--beginner {
+  background-color: var(--ds-pink-300);
+  color: var(--ds-ink-inverse);
+}
+
+.ds-icon-circle--expert {
+  background-color: var(--ds-pink-500);
+  color: var(--ds-ink-inverse);
+}
+
+.ds-icon-circle--employee {
+  background-color: var(--ds-pink-100);
+  color: var(--ds-pink-800);
+}
+
+/* 5. Framed Section Container ("Our Classes") */
+.ds-frame-box {
+  border: var(--ds-border-frame);
+  border-radius: var(--ds-radius-frame);
+  background-color: var(--ds-surface);
+  box-shadow: var(--ds-shadow-frame-inset);
+}
+
+/* 6. Notched-Corner Class Card */
+.ds-class-card {
+  --card-bg: var(--ds-pink-100);
+  --card-ink: var(--ds-ink);
+  --notch-w: 7.05cqi;
+  --notch-h: 6.45cqi;
+  --notch-r: 2.45cqi;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  color: var(--card-ink);
+  border-radius: var(--ds-radius-card);
+  padding: 2.65cqi 1.95cqi 1.95cqi;
+  min-height: 31.1cqi;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.ds-class-card:hover {
+  transform: translateY(-2px);
+}
+
+.ds-class-card:hover .ds-icon-circle svg {
+  transform: translate(1px, -1px);
+}
+
+.ds-class-card--beginner {
+  --card-bg: var(--ds-pink-100);
+  --card-ink: var(--ds-ink);
+}
+
+.ds-class-card--expert {
+  --card-bg: var(--ds-pink-300);
+  --card-ink: var(--ds-ink);
+}
+
+.ds-class-card--employee {
+  --card-bg: var(--ds-pink-500);
+  --card-ink: var(--ds-ink-inverse);
+}
+
+/* Top-right concave cutout matching the reference card silhouette */
+.ds-class-card__notch {
+  position: absolute;
+  top: -0.5px;
+  right: -0.5px;
+  width: var(--notch-w);
+  height: var(--notch-h);
+  background-color: var(--ds-surface);
+  border-bottom-left-radius: 3.1cqi;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.25cqi 0.25cqi 0 0;
+  z-index: 2;
+}
+
+/* Inverted rounded fillet on the left side of the notch */
+.ds-class-card__notch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: calc(100% - 0.5px);
+  width: var(--notch-r);
+  height: var(--notch-r);
+  background: radial-gradient(
+    circle at 0 100%,
+    transparent var(--notch-r),
+    var(--ds-surface) calc(var(--notch-r) + 0.5px)
+  );
+  pointer-events: none;
+}
+
+/* Inverted rounded fillet below the notch */
+.ds-class-card__notch::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 0.5px);
+  right: 0;
+  width: var(--notch-r);
+  height: var(--notch-r);
+  background: radial-gradient(
+    circle at 0 100%,
+    transparent var(--notch-r),
+    var(--ds-surface) calc(var(--notch-r) + 0.5px)
+  );
+  pointer-events: none;
+}
+
+.ds-class-card__title {
+  font-size: var(--ds-text-card-title);
+  font-weight: var(--ds-weight-semibold);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  padding-right: 6.2cqi;
+}
+
+.ds-class-card__desc {
+  margin-top: 1.65cqi;
+  font-size: var(--ds-text-card-desc);
+  font-weight: var(--ds-weight-medium);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  opacity: 0.94;
+}
+
+.ds-class-card__media {
+  margin-top: auto;
+  padding-top: 1.8cqi;
+}
+
+.ds-class-card__media-box {
+  background-color: var(--ds-surface);
+  border-radius: 2.35cqi;
+  padding: 0.85cqi 1.0cqi;
+  aspect-ratio: 238 / 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ds-class-card__media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* 7. Decorative Accents */
+.ds-decor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.ds-decor svg {
+  width: 100%;
+  height: auto;
+}
+
+.ds-decor--arrow-pill {
+  width: 13.0cqi;
+  height: 4.15cqi;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-pink-400);
+  vertical-align: middle;
+  margin: 0 1.45cqi;
+  transform: translateY(-0.25cqi);
+}
+
+.ds-decor--arrow-pill svg {
+  width: 8.6cqi;
+  height: auto;
+}
+
+/* 8. Footer */
+.ds-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.35cqi 3.1cqi 2.55cqi;
+  border-top: var(--ds-border-hairline);
+  font-size: var(--ds-text-caption);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: -0.005em;
+  color: var(--ds-ink);
+}
+
+/* 9. Mobile Bottom-Sheet Modal */
+.ds-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgba(24, 6, 17, 0.36);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ds-duration-base) var(--ds-ease-out),
+              visibility var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.ds-modal[hidden] {
+  display: none;
+}
+
+.ds-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ds-modal__panel {
+  width: 100%;
+  max-width: var(--ds-shell-max-width);
+  background-color: var(--ds-surface);
+  border-top: 2px solid var(--ds-pink-700);
+  border-left: 2px solid var(--ds-pink-700);
+  border-right: 2px solid var(--ds-pink-700);
+  border-radius: 24px 24px 0 0;
+  padding: 20px 22px 28px;
+  box-shadow: var(--ds-shadow-modal);
+  transform: translateY(24px);
+  transition: transform var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.ds-modal.is-open .ds-modal__panel {
+  transform: translateY(0);
+}
+
+.ds-modal__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--ds-pink-200);
+  margin: 0 auto 16px;
+}
+
+.ds-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ds-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--ds-pink-100);
+  color: var(--ds-pink-800);
+  font-size: 11px;
+  font-weight: var(--ds-weight-bold);
+  margin-bottom: 8px;
+}
+
+.ds-modal__title {
+  font-size: 20px;
+  font-weight: var(--ds-weight-bold);
+  line-height: 1.2;
+}
+
+.ds-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: var(--ds-pink-50);
+  color: var(--ds-pink-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ds-modal__desc {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ds-ink-muted);
+}
+
+.ds-modal__list {
+  margin-top: 14px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.ds-modal__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: var(--ds-weight-medium);
+}
+
+.ds-modal__list li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--ds-pink-500);
+  flex-shrink: 0;
+}
+
+.ds-modal__cta {
+  margin-top: 18px;
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--ds-pink-500);
+  color: var(--ds-ink-inverse);
+  font-size: 13px;
+  font-weight: var(--ds-weight-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-modal__cta:hover {
+  background-color: var(--ds-pink-600);
+}
+
+/* 10. Toast Notification (for copying tokens in Design System) */
+.ds-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background-color: var(--ds-ink);
+  color: var(--ds-ink-inverse);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: var(--ds-weight-semibold);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease-out),
+              transform var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.ds-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

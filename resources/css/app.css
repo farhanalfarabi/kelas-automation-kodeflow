@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    /* Typography */
+    --font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
+
+    /* Ruang Edit / ARS Brand Pink Ramp */
+    --color-brand-50: #ffeaf6;
+    --color-brand-100: #ffdaf1;
+    --color-brand-200: #ff9bd9;
+    --color-brand-300: #ff84cd;
+    --color-brand-400: #ff54be;
+    --color-brand-500: #ff38ad;
+    --color-brand-600: #d52f91;
+    --color-brand-700: #c33b8d;
+    --color-brand-800: #8b446d;
+
+    /* Neutrals */
+    --color-surface: #ffffff;
+    --color-surface-muted: #fff7fc;
+    --color-divider: #f4f0f1;
+    --color-ink: #0a0a0a;
+    --color-ink-muted: #4b3a44;
+
+    /* Radii */
+    --radius-card: 15px;
+    --radius-frame: 23px;
+    --radius-sheet: 16px;
+}
