@@ -7,24 +7,24 @@
     /* Typography */
     --font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-    /* Kodeflow Brand Purple & Neon Magenta Ramp */
-    --color-brand-50: #08020e;
-    --color-brand-100: #2e133b;
-    --color-brand-200: #4b2d53;
-    --color-brand-300: #82199f;
-    --color-brand-400: #ff75b5;
-    --color-brand-500: #f72586;
-    --color-brand-600: #d91b73;
-    --color-brand-700: #f72586;
-    --color-brand-800: #ff8fc4;
+    /* Kodeflow Brand Purple Ramp */
+    --color-brand-50: #f7ecfb;
+    --color-brand-100: #efd7f8;
+    --color-brand-200: #d9a3ee;
+    --color-brand-300: #d8a2f0;
+    --color-brand-400: #a33cc9;
+    --color-brand-500: #82199f;
+    --color-brand-600: #6b1384;
+    --color-brand-700: #751b8f;
+    --color-brand-800: #4b2d53;
 
-    /* Kodeflow Dark Surfaces & Neutrals */
-    --color-surface: #130519;
-    --color-surface-card: #1b0922;
-    --color-surface-muted: #230d2c;
-    --color-divider: rgba(241, 241, 244, 0.12);
-    --color-ink: #f1f1f4;
-    --color-ink-muted: #c2b6cf;
+    /* Light Surfaces & Neutrals */
+    --color-surface: #ffffff;
+    --color-surface-card: #ffffff;
+    --color-surface-muted: #fcf7fe;
+    --color-divider: #f1edf4;
+    --color-ink: #1e0a24;
+    --color-ink-muted: #55435c;
 
     /* Radii */
     --radius-card: 15px;

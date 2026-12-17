@@ -171,7 +171,8 @@
                 </x-pill-button>
             </div>
 
-            {{-- Crisp Pastel n8n Workflow Diagram Preview --}}
+            {{-- Crisp Pastel n8n Workflow Diagram Preview (hidden) --}}
+            @if (false)
             <div class="ds-workflow" aria-label="Contoh alur kerja automation n8n">
                 <div class="ds-workflow__bar">
                     <span class="ds-workflow__dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -227,6 +228,7 @@
                     </div>
                 </div>
             </div>
+            @endif
 
             {{-- Summary Checklist (inspired by kursus.kodeflow.id) --}}
             <div class="ds-checklist-card">

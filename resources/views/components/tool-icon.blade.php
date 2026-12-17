@@ -48,14 +48,14 @@
 
     @case('webhook')
         <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#FFEAF6"/>
-            <circle cx="14" cy="9.2" r="2.2" fill="#C33B8D"/>
-            <circle cx="9.2" cy="18.2" r="2.2" fill="#FF38AD"/>
-            <circle cx="18.8" cy="18.2" r="2.2" fill="#C33B8D"/>
-            <path d="M12.9 11.1L10.3 16.3M15.1 11.1L17.7 16.3M11.4 18.2H16.6" stroke="#C33B8D" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M10.6 7.5C11.5 6.3 12.7 5.7 14 5.7C16.2 5.7 17.9 7.3 18 9.5" stroke="#FF38AD" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M6.2 16.6C5.6 18.3 6.3 20.4 8 21.3C9.6 22.2 11.5 21.8 12.5 20.5" stroke="#C33B8D" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M19.8 14.5C21.6 14.9 22.7 16.7 22.3 18.6C21.9 20.4 20.2 21.7 18.4 21.6" stroke="#FF38AD" stroke-width="1.6" stroke-linecap="round"/>
+            <rect width="28" height="28" rx="7" fill="#F7ECFB"/>
+            <circle cx="14" cy="9.2" r="2.2" fill="#82199F"/>
+            <circle cx="9.2" cy="18.2" r="2.2" fill="#A33CC9"/>
+            <circle cx="18.8" cy="18.2" r="2.2" fill="#82199F"/>
+            <path d="M12.9 11.1L10.3 16.3M15.1 11.1L17.7 16.3M11.4 18.2H16.6" stroke="#82199F" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10.6 7.5C11.5 6.3 12.7 5.7 14 5.7C16.2 5.7 17.9 7.3 18 9.5" stroke="#A33CC9" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6.2 16.6C5.6 18.3 6.3 20.4 8 21.3C9.6 22.2 11.5 21.8 12.5 20.5" stroke="#82199F" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19.8 14.5C21.6 14.9 22.7 16.7 22.3 18.6C21.9 20.4 20.2 21.7 18.4 21.6" stroke="#A33CC9" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         @break
 
@@ -89,7 +89,7 @@
 
     @default
         <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#FFEAF6"/>
-            <circle cx="14" cy="14" r="5" stroke="#FF38AD" stroke-width="2"/>
+            <rect width="28" height="28" rx="7" fill="#F7ECFB"/>
+            <circle cx="14" cy="14" r="5" stroke="#82199F" stroke-width="2"/>
         </svg>
 @endswitch

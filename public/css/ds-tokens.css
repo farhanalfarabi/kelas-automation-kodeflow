@@ -1,44 +1,42 @@
 /* ==========================================================================
-   Kodeflow Kelas Automation — Design System Tokens
-   Color palette derived from kodeflow-website (app.css & Cosmic Theme):
-   --ink (287 58% 9%): #1e0a24 | --ochre (287 73% 36%): #82199f
-   --terra (287 30% 25%): #4b2d53 | --primary-light: #f72586
-   --cream (240 10% 95%): #f1f1f4 | cosmic canvas: #08020e
-   Calibrated to the mobile-only 430px shell.
+   Kodeflow Kelas Automation — Design System Tokens (Light + Kodeflow Purple)
+   Primary purple ramp derived from kodeflow-website (--ochre / --primary):
+   hsl(287 73% 36%) = #82199f, --terra = #4b2d53, --ink = #1e0a24.
+   Calibrated to the mobile-only 430px shell on a clean light theme.
    ========================================================================== */
 
 :root {
-  /* Kodeflow Brand Purple & Neon Magenta Ramp */
-  --ds-pink-50: #08020e;   /* Outer cosmic obsidian canvas */
-  --ds-pink-100: #2e133b;  /* Deep plum soft card & Employee arrow circle */
-  --ds-pink-200: #4b2d53;  /* Kodeflow --terra muted plum */
-  --ds-pink-300: #82199f;  /* Kodeflow --primary / --ochre brand purple */
-  --ds-pink-400: #ff75b5;  /* Kodeflow eclipse highlight soft pink */
-  --ds-pink-500: #f72586;  /* Kodeflow --color-primary-light vibrant magenta */
-  --ds-pink-600: #d91b73;  /* Hover / pressed magenta */
-  --ds-pink-700: #f72586;  /* Strong brand border accent */
-  --ds-pink-800: #ff8fc4;  /* Readable light magenta on dark surfaces */
+  /* Kodeflow Brand Purple Ramp */
+  --ds-pink-50: #f7ecfb;   /* Outer mobile viewport canvas (soft lilac) */
+  --ds-pink-100: #efd7f8;  /* Beginner card surface & Employee arrow circle */
+  --ds-pink-200: #d9a3ee;  /* Soft purple tint & modal handle */
+  --ds-pink-300: #d8a2f0;  /* Expert card surface, Beginner btn, blob, hashtag */
+  --ds-pink-400: #a33cc9;  /* Inline arrow pill & 4-point sparkles */
+  --ds-pink-500: #82199f;  /* Kodeflow Primary (--ochre): Employee card, Expert btn, CTA circle */
+  --ds-pink-600: #6b1384;  /* Hover / pressed purple & 8-point starburst */
+  --ds-pink-700: #751b8f;  /* Section frame border & primary pill CTA border */
+  --ds-pink-800: #4b2d53;  /* Kodeflow --terra: Compact pill border, badge & muted accent ink */
 
-  /* Kodeflow Dark Surfaces & Neutrals */
-  --ds-surface: #130519;       /* Primary mobile sheet dark plum */
-  --ds-surface-card: #1b0922;  /* Elevated frame / card surface */
-  --ds-surface-muted: #230d2c; /* Inner card & input surface */
+  /* Light Surfaces & Neutrals */
+  --ds-surface: #ffffff;
+  --ds-surface-card: #ffffff;
+  --ds-surface-muted: #fcf7fe;
   --ds-canvas: var(--ds-pink-50);
-  --ds-divider: rgba(241, 241, 244, 0.12);
-  --ds-ink: #f1f1f4;           /* Kodeflow --cream foreground */
-  --ds-ink-strong: #ffffff;
-  --ds-ink-muted: #c2b6cf;     /* High-contrast muted lavender body ink */
+  --ds-divider: #f1edf4;
+  --ds-ink: #1e0a24;
+  --ds-ink-strong: #120516;
+  --ds-ink-muted: #55435c;
   --ds-ink-inverse: #ffffff;
 
   /* Semantic Aliases */
   --ds-color-primary: var(--ds-pink-500);
   --ds-color-primary-hover: var(--ds-pink-600);
   --ds-color-purple: #82199f;
-  --ds-color-border-strong: rgba(247, 37, 134, 0.58);
+  --ds-color-border-strong: var(--ds-pink-700);
   --ds-color-border-subtle: var(--ds-divider);
-  --ds-color-focus-ring: rgba(247, 37, 134, 0.38);
-  --ds-color-live: #22c55e;
-  --ds-color-live-bg: rgba(34, 197, 94, 0.16);
+  --ds-color-focus-ring: rgba(130, 25, 159, 0.28);
+  --ds-color-live: #16a34a;
+  --ds-color-live-bg: #dcfce7;
   --ds-color-wa: #25d366;
 
   /* Typography */
@@ -87,15 +85,15 @@
 
   /* Borders */
   --ds-border-hairline: 1px solid var(--ds-divider);
-  --ds-border-nav-pill: 1.5px solid var(--ds-color-border-strong);
-  --ds-border-cta-pill: 1.75px solid var(--ds-pink-500);
-  --ds-border-frame: 1.5px solid var(--ds-color-border-strong);
+  --ds-border-nav-pill: 1.5px solid var(--ds-pink-700);
+  --ds-border-cta-pill: 1.75px solid var(--ds-pink-700);
+  --ds-border-frame: 1.75px solid var(--ds-pink-700);
 
-  /* Elevation & Cosmic Glow */
-  --ds-shadow-sheet: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(130, 25, 159, 0.22);
-  --ds-shadow-frame-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px -16px rgba(247, 37, 134, 0.35);
-  --ds-shadow-cta-hover: 0 8px 24px -6px rgba(247, 37, 134, 0.48);
-  --ds-shadow-modal: 0 -12px 44px rgba(0, 0, 0, 0.65);
+  /* Elevation & Glow */
+  --ds-shadow-sheet: 0 4px 22px rgba(130, 25, 159, 0.08);
+  --ds-shadow-frame-inset: inset 0 8px 18px -12px rgba(192, 110, 224, 0.34);
+  --ds-shadow-cta-hover: 0 6px 16px -6px rgba(130, 25, 159, 0.38);
+  --ds-shadow-modal: 0 -10px 36px rgba(30, 10, 36, 0.16);
 
   /* Motion */
   --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
