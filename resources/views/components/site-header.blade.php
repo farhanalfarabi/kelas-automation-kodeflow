@@ -1,10 +1,7 @@
-@props(['active' => 'home'])
-
 <header class="ds-header">
     <div class="ds-header__left">
         <a href="{{ url('/') }}" class="ds-brand-link" aria-label="Kodeflow Kelas Automation">
-            <x-brand-logo variant="kodeflow" />
-            <span class="ds-brand-text">Kodeflow</span>
+            <x-brand-logo />
         </a>
 
         <nav aria-label="Primary navigation">

@@ -104,10 +104,9 @@
     title="Kelas Automation — Bersama Muhammad Bustomy, S.Kom | Kodeflow"
     description="Ikuti Kelas Automation bersama Muhammad Bustomy, S.Kom. Sabtu, 26 Desember pukul 13:00 WIB online via Google Meet. Belajar n8n, Supabase, AI Agent, WhatsApp Bot, dan lainnya."
     stage-class="ds-stage--with-sticky"
-    active-page="home"
 >
     {{-- Header --}}
-    <x-site-header active="home" />
+    <x-site-header />
 
     <main>
         {{-- 1. HERO SECTION --}}

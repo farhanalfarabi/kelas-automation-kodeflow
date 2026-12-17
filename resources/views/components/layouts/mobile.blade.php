@@ -3,7 +3,6 @@
     'description' => 'Kelas Automation Bersama Muhammad Bustomy, S.Kom. Sabtu, 26 Desember 2026 pukul 13:00 WIB online via Google Meet.',
     'sheetClass' => '',
     'stageClass' => '',
-    'activePage' => 'home',
 ])
 
 <!DOCTYPE html>
@@ -14,6 +13,8 @@
     <meta name="description" content="{{ $description }}">
     <meta name="theme-color" content="#ffeaf6">
     <title>{{ $title }}</title>
+
+    <link rel="icon" type="image/png" href="{{ asset('images/kodeflow-favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,16 +34,6 @@
                 </div>
             </div>
         </div>
-
-        <nav class="ds-stage-nav" aria-label="View switcher">
-            <a href="{{ url('/') }}" class="ds-stage-nav__link {{ $activePage === 'home' ? 'is-active' : '' }}">
-                Landing Page
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ url('/design-system') }}" class="ds-stage-nav__link {{ $activePage === 'design-system' ? 'is-active' : '' }}">
-                Design System
-            </a>
-        </nav>
     </div>
 
     @stack('modals')

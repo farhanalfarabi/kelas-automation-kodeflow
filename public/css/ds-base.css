@@ -90,40 +90,6 @@ button {
   min-height: calc(100cqi * (1926 / 1125));
 }
 
-/* Subtle switcher tucked outside the white sheet in the outer pink margin */
-.ds-stage-nav {
-  width: 100%;
-  max-width: var(--ds-shell-max-width);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 16px 20px;
-  font-size: 11px;
-  font-weight: var(--ds-weight-semibold);
-  color: var(--ds-pink-800);
-}
-
-.ds-stage-nav__link {
-  padding: 5px 12px;
-  border-radius: var(--ds-radius-pill);
-  border: 1px solid transparent;
-  transition: background-color var(--ds-duration-fast) var(--ds-ease-out),
-              border-color var(--ds-duration-fast) var(--ds-ease-out),
-              color var(--ds-duration-fast) var(--ds-ease-out);
-}
-
-.ds-stage-nav__link:hover {
-  background-color: rgba(255, 255, 255, 0.72);
-  border-color: rgba(195, 59, 141, 0.25);
-}
-
-.ds-stage-nav__link.is-active {
-  background-color: var(--ds-surface);
-  border-color: rgba(195, 59, 141, 0.45);
-  color: var(--ds-pink-700);
-}
-
 .ds-sr-only {
   position: absolute;
   width: 1px;

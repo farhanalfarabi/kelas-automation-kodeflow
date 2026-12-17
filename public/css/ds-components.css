@@ -17,13 +17,15 @@
   opacity: 0.78;
 }
 
-.ds-logo svg {
-  width: 3.9cqi;
-  height: auto;
+.ds-logo__img {
+  height: 4.35cqi;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
-.ds-logo--lg svg {
-  width: 56px;
+.ds-logo--lg .ds-logo__img {
+  height: 36px;
 }
 
 /* 2. Header Navigation */
@@ -561,25 +563,7 @@
 .ds-brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 1.4cqi;
-}
-
-.ds-logo--kf svg {
-  width: 4.8cqi;
-  height: 4.8cqi;
-}
-
-.ds-logo--kf.ds-logo--lg svg {
-  width: 48px;
-  height: 48px;
-}
-
-.ds-brand-text {
-  font-size: 2.65cqi;
-  font-weight: var(--ds-weight-extrabold);
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--ds-ink);
+  flex-shrink: 0;
 }
 
 .ds-footer__link {
