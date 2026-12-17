@@ -1445,7 +1445,8 @@
 .ds-form[hidden],
 .ds-form-alert[hidden],
 .ds-field__error[hidden],
-.ds-reg-success[hidden] {
+.ds-reg-success[hidden],
+.ds-modal__cta[hidden] {
   display: none !important;
 }
 
