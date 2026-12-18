@@ -53,6 +53,16 @@ class MidtransWebhookController extends Controller
         }
 
         $orderId = (string) ($payload['order_id'] ?? '');
+
+        if (str_starts_with($orderId, 'payment_notif_test_')) {
+            return response()->json([
+                'success' => true,
+                'status' => 'test_notification_ok',
+                'order_id' => $orderId,
+                'message' => 'Midtrans test notification received',
+            ]);
+        }
+
         $transactionStatus = (string) ($payload['transaction_status'] ?? '');
         $fraudStatus = isset($payload['fraud_status']) ? (string) $payload['fraud_status'] : null;
         $paymentType = isset($payload['payment_type']) ? (string) $payload['payment_type'] : null;
