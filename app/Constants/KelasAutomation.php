@@ -4,7 +4,7 @@ namespace App\Constants;
 
 final class KelasAutomation
 {
-    public const int PRICE = 100;
+    public const int PRICE = 100000;
 
     public const string ITEM_ID = 'KODEFLOW-AUTOMATION-01';
 
