@@ -48,6 +48,25 @@ class WebhookTest extends TestCase
         ])->assertUnauthorized();
     }
 
+    public function test_midtrans_webhook_returns_ok_for_dashboard_test_notification(): void
+    {
+        Http::fake();
+
+        $this->postMidtransWebhook([
+            'order_id' => 'payment_notif_test_G638576142_e3520b17',
+            'status_code' => '200',
+            'gross_amount' => '105000.00',
+            'transaction_status' => 'settlement',
+        ])
+            ->assertOk()
+            ->assertJson([
+                'success' => true,
+                'status' => 'test_notification_ok',
+            ]);
+
+        Http::assertNothingSent();
+    }
+
     public function test_midtrans_webhook_returns_not_found_for_unknown_order(): void
     {
         Http::fake([
